@@ -29,7 +29,7 @@
 [[edge_functions]]
   function = "profile-status"
   path = "/*"
-  excluded_path = "/assets/*"
+  excludedPath = "/assets/*"
 
 # Generated from the live profile list, so new pages become eligible without a redeploy.
 [[redirects]]
