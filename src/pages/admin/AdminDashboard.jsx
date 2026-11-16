@@ -36,6 +36,9 @@ export default function AdminDashboard() {
   const [categories, setCategories] = useState([]);
   const [catName, setCatName] = useState('');
   const [editingCat, setEditingCat] = useState(null);
+  const [users, setUsers] = useState([]);
+  // Which account row is showing its password field, and what has been typed there.
+  const [resetFor, setResetFor] = useState(null);
   const [featuredLive, setFeaturedLive] = useState(false);
   const [homeFiltersLive, setHomeFiltersLive] = useState(false);
   const [expanded, setExpanded] = useState(null);
@@ -54,6 +57,7 @@ export default function AdminDashboard() {
       setHomeFiltersLive(!!d.settings?.homeFiltersLive);
     }).catch(() => {});
     adminService.listCategories().then((d) => setCategories(d.categories || [])).catch(() => {});
+    adminService.listUsers().then((d) => setUsers(d.users || [])).catch(() => {});
   }, []);
 
   useEffect(load, [load]);
@@ -64,6 +68,23 @@ export default function AdminDashboard() {
       await fn();
       toast(msg);
       load();
+    } catch (e) {
+      toast(errMsg(e), 'error');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  // The server answers with the account name, so this toasts that instead of run()'s fixed label.
+  // Nothing in the list changes on a reset, so there is no reload here either.
+  const savePassword = async () => {
+    const { id, value } = resetFor;
+    if (value.length < 6) return toast('Password must be at least 6 characters', 'error');
+    setBusy(true);
+    try {
+      const d = await adminService.setUserPassword(id, value);
+      toast(d.message || 'Password updated');
+      setResetFor(null);
     } catch (e) {
       toast(errMsg(e), 'error');
     } finally {
@@ -125,7 +146,7 @@ export default function AdminDashboard() {
       <Navbar />
       <main className="mx-auto max-w-7xl px-4 py-10">
         <h1 className="text-2xl font-extrabold text-slate-900">Admin dashboard</h1>
-        <p className="mt-1 text-sm text-slate-500">Manage promotions, profiles and products.</p>
+        <p className="mt-1 text-sm text-slate-500">Manage promotions, profiles, products and accounts.</p>
 
         <div className="mt-6 flex flex-wrap gap-2">
           {[
@@ -133,6 +154,7 @@ export default function AdminDashboard() {
             ['slides', 'Front-page slider'],
             ['ads', 'Advertisements'],
             ['categories', 'Categories'],
+            ['accounts', 'Accounts'],
           ].map(([k, label]) => (
             <button
               key={k}
@@ -271,6 +293,77 @@ export default function AdminDashboard() {
               </div>
               );
             })}
+            </div>
+          </div>
+        )}
+
+        {tab === 'accounts' && (
+          <div className="mt-6 space-y-4">
+            <p className="text-sm text-slate-500">
+              Every login on the site, including owners who never finished a profile. Setting a password here replaces
+              the old one and signs that account out on every device, so send the new password to the owner over
+              WhatsApp. Resetting your own admin account logs you straight out.
+            </p>
+            <div className="card divide-y divide-slate-100">
+              {users.length === 0 && <p className="p-8 text-center text-sm text-slate-400">No accounts yet.</p>}
+              {users.map((u) => {
+                const editing = resetFor?.id === u._id;
+                return (
+                  <div key={u._id} className="grid gap-4 p-5 xl:grid-cols-[minmax(0,1fr)_auto] xl:items-center">
+                    <div className="min-w-0">
+                      <h3 className="flex items-center gap-2 truncate font-bold text-slate-800">
+                        <span className="truncate">{u.name}</span>
+                        {u.role === 'admin' && (
+                          <span className="shrink-0 rounded-full bg-gyellow/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-slate-600">
+                            admin
+                          </span>
+                        )}
+                      </h3>
+                      <p className="truncate text-xs text-slate-500">
+                        {u.email || u.phone || 'No contact on file'} · joined {new Date(u.createdAt).toLocaleDateString()}
+                        {!u.hasPassword && ' · no password yet, signs in with Google'}
+                      </p>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      {editing ? (
+                        <>
+                          <input
+                            aria-label={`New password for ${u.name}`}
+                            type="password"
+                            className="input !h-9 !w-[220px] text-sm"
+                            placeholder="New password, min 6 characters"
+                            value={resetFor.value}
+                            disabled={busy}
+                            onChange={(e) => setResetFor((s) => ({ ...s, value: e.target.value }))}
+                          />
+                          <button
+                            className={`${ACT} !w-[70px] bg-primary text-white hover:bg-primary/90`}
+                            disabled={busy}
+                            onClick={savePassword}
+                          >
+                            Save
+                          </button>
+                          <button
+                            className={`${ACT} !w-[80px] border border-slate-200 bg-white text-slate-700 hover:border-primary hover:text-primary`}
+                            onClick={() => setResetFor(null)}
+                          >
+                            Cancel
+                          </button>
+                        </>
+                      ) : (
+                        <button
+                          className={`${ACT} !w-[132px] border border-slate-200 bg-white text-slate-700 hover:border-primary hover:text-primary`}
+                          disabled={busy}
+                          title={`Set a new password for ${u.name}`}
+                          onClick={() => setResetFor({ id: u._id, value: '' })}
+                        >
+                          Reset password
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
         )}

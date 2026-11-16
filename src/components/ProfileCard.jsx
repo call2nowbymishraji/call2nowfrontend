@@ -31,6 +31,14 @@ export default function ProfileCard({ profile }) {
             <p className="pc-meta pc-meta-1 font-semibold text-slate-500">
               <TagIcon className="pc-meta-icon" />
               <span className="truncate">{t(category)}</span>
+              {/* Likes decide the order of these cards, so the number that put a shop here is
+                  visible on it. Liking happens on the profile page. */}
+              {profile.likes > 0 && (
+                <span className="ml-auto flex shrink-0 items-center gap-1 text-gred" title={t('{count} likes', { count: profile.likes })}>
+                  <HeartIcon className="pc-meta-icon" />
+                  <span className="tabular-nums">{profile.likes}</span>
+                </span>
+              )}
             </p>
           )}
 
@@ -126,6 +134,14 @@ function PinIcon({ className = 'h-4 w-4' }) {
     <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
       <circle cx="12" cy="10" r="3" />
+    </svg>
+  );
+}
+
+function HeartIcon({ className = 'h-4 w-4' }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 21.35 10.55 20C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54z" />
     </svg>
   );
 }

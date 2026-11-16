@@ -8,6 +8,8 @@ export default {
   deleteProfile: (profileId) => api.delete(`/admin/profiles/${profileId}`).then((r) => r.data),
   removeProduct: (profileId, productId) =>
     api.delete(`/admin/profiles/${profileId}/products/${productId}`).then((r) => r.data),
+  listUsers: () => api.get('/admin/users').then((r) => r.data),
+  setUserPassword: (userId, password) => api.put(`/admin/users/${userId}/password`, { password }).then((r) => r.data),
   listSlides: () => api.get('/admin/slides').then((r) => r.data),
   createSlide: (formData) =>
     api

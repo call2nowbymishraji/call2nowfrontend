@@ -24,8 +24,8 @@ const PUBLIC_HOST = SITE_URL.replace(/^https?:\/\//, '');
 const CREATE_SEO = privateScreenSeo('/create-profile');
 
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-const MAX_GALLERY = 9;
-const MAX_PRODUCTS = 10;
+const MAX_GALLERY = 5;
+const MAX_PRODUCTS = 5;
 const MAX_DESC_WORDS = 500;
 
 const emptyProduct = () => ({ name: '', price: '', discountedPrice: '', description: '', imageFile: null, imagePath: null });
@@ -91,7 +91,7 @@ export default function CreateProfile() {
   const [shopImagePath, setShopImagePath] = useState(null);
   const [gallery, setGallery] = useState([]); // { id, file?, path? }
   const [cropQueue, setCropQueue] = useState([]);
-  const [products, setProducts] = useState([emptyProduct()]);
+  const [products, setProducts] = useState([]); // starts empty, adding any is optional
   const gid = useRef(0);
   const galleryRef = useRef([]);
   const updateGallery = (next) => {
@@ -200,7 +200,8 @@ export default function CreateProfile() {
           operationClose: p.operationClose || '21:00',
         }));
         setShopImagePath(p.shopImage || null);
-        updateGallery((p.gallery || []).slice(0, MAX_GALLERY).map((path) => ({ id: ++gid.current, path })));
+        // Loaded whole even past the current limits, so saving cannot quietly delete older extras.
+        updateGallery((p.gallery || []).map((path) => ({ id: ++gid.current, path })));
         setProducts(
           (p.products || []).map((pr) => ({
             name: pr.name,
@@ -289,7 +290,10 @@ export default function CreateProfile() {
     } else if (f.pincode && !/^[A-Za-z0-9][A-Za-z0-9 -]{2,9}$/.test(f.pincode)) {
       e.pincode = t('Postal code looks invalid');
     }
-    if (!products.length) e.products = t('At least 1 product is compulsory');
+    if (gallery.length > MAX_GALLERY)
+      e.gallery = t('Only {max} gallery photos are allowed. Remove {extra} to save.', { max: MAX_GALLERY, extra: gallery.length - MAX_GALLERY });
+    if (products.length > MAX_PRODUCTS)
+      e.products = t('Only {max} products are allowed. Remove {extra} to save.', { max: MAX_PRODUCTS, extra: products.length - MAX_PRODUCTS });
     products.forEach((p, i) => {
       if (!p.name.trim()) e[`p${i}name`] = t('Product name is required');
       if (!p.description.trim()) e[`p${i}desc`] = t('Product description is required');
@@ -394,6 +398,7 @@ export default function CreateProfile() {
               <h2 className="text-sm font-extrabold uppercase tracking-wider text-slate-700">{t('Gallery')}</h2>
               <span className="text-xs font-semibold text-slate-400">{t('{n}/{max} photos', { n: gallery.length, max: MAX_GALLERY })}</span>
             </div>
+            {errors.gallery && <p className="err mt-2">{errors.gallery}</p>}
             <div className="mt-4 grid grid-cols-3 gap-3 sm:gap-4">
               {gallery.map((g) => (
                 <div key={g.id} className="relative">
@@ -791,18 +796,17 @@ export default function CreateProfile() {
           <section className="space-y-5 rounded-2xl border border-slate-200 bg-white p-6">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <h2 className="text-sm font-extrabold uppercase tracking-wider text-slate-700">{t('Products')}</h2>
-              <span className="text-xs font-semibold text-slate-400">{t('{n}/{max} · 1 compulsory', { n: products.length, max: MAX_PRODUCTS })}</span>
+              <span className="text-xs font-semibold text-slate-400">{t('{n}/{max} · optional', { n: products.length, max: MAX_PRODUCTS })}</span>
             </div>
             {errors.products && <p className="err">{errors.products}</p>}
+            {products.length === 0 && <p className="text-sm text-slate-500">{t('Only sell services? Leave this empty and add products later.')}</p>}
             {products.map((p, i) => (
               <div key={i} className="rounded-xl border border-slate-100 bg-slate-50 p-4">
                 <div className="mb-3 flex items-center justify-between">
                   <h3 className="text-sm font-bold text-slate-600">{t('Product {n}', { n: i + 1 })}</h3>
-                  {products.length > 1 && (
-                    <button type="button" className="text-xs font-semibold text-gred hover:underline" onClick={() => setProducts((ps) => ps.filter((_, j) => j !== i))}>
-                      {t('Remove')}
-                    </button>
-                  )}
+                  <button type="button" className="text-xs font-semibold text-gred hover:underline" onClick={() => setProducts((ps) => ps.filter((_, j) => j !== i))}>
+                    {t('Remove')}
+                  </button>
                 </div>
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                   <div>

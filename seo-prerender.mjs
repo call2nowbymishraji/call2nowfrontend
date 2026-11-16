@@ -190,7 +190,7 @@ function profileBody(profile) {
     [t('Delivery area'), profile.panIndia ? t('Pan India') : ''],
     [t('Page URL'), profileSeo(profile).canonical],
   ].filter(([, value]) => value !== '' && value !== null && value !== undefined);
-  const gallery = (profile.gallery || []).slice(0, 9).map(mediaUrl).filter(Boolean);
+  const gallery = (profile.gallery || []).slice(0, 5).map(mediaUrl).filter(Boolean);
   const products = profile.products || [];
 
   return `

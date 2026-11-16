@@ -29,11 +29,17 @@ export const HINDI = {
   'Sending OTP...': 'ओटीपी भेजा जा रहा है...',
   'Verifying...': 'सत्यापित हो रहा है...',
   'Locating...': 'स्थान खोजा जा रहा है...',
+  'Try again': 'फिर से कोशिश करें',
+  'We could not load the suggested profiles. Check your connection and try again.':
+    'हम चुनी हुई प्रोफ़ाइलें लोड नहीं कर पाए। अपना कनेक्शन जाँचें और फिर से कोशिश करें।',
+  'We could not load these results. Check your connection and try again.':
+    'हम ये नतीजे लोड नहीं कर पाए। अपना कनेक्शन जाँचें और फिर से कोशिश करें।',
 
   // home
   'Profiles suggested by us': 'हमारी चुनी हुई प्रोफ़ाइलें',
   'View all': 'सभी देखें',
   'No business profiles yet.': 'अभी कोई व्यापार प्रोफ़ाइल नहीं है।',
+  'No suggested profiles right now.': 'अभी कोई चुनी हुई प्रोफ़ाइल नहीं है।',
   'Be the first to create one': 'पहली प्रोफ़ाइल बनाएँ',
   'Featured businesses': 'फ़ीचर्ड व्यापार',
   'Paid promotions': 'सशुल्क प्रमोशन',
@@ -355,10 +361,14 @@ export const HINDI = {
   'Remove photo': 'फ़ोटो हटाएँ',
   Remove: 'हटाएँ',
   '{n}/{max} photos': '{n}/{max} फ़ोटो',
-  '{n}/{max} · 1 compulsory': '{n}/{max} · 1 अनिवार्य',
+  '{n}/{max} · optional': '{n}/{max} · वैकल्पिक',
   'Only {n} gallery photos allowed. {extra} extra photo(s) were not added':
     'केवल {n} गैलरी फ़ोटो की अनुमति है। {extra} अतिरिक्त फ़ोटो नहीं जोड़े गए',
   'Only {n} gallery photos can be uploaded': 'केवल {n} गैलरी फ़ोटो अपलोड किए जा सकते हैं',
+  'Only {max} gallery photos are allowed. Remove {extra} to save.':
+    'गैलरी में केवल {max} फ़ोटो रखे जा सकते हैं। सहेजने के लिए {extra} हटाएँ।',
+  'Only {max} products are allowed. Remove {extra} to save.':
+    'केवल {max} उत्पाद रखे जा सकते हैं। सहेजने के लिए {extra} हटाएँ।',
   '+ Add product': '+ उत्पाद जोड़ें',
   'Product {n}': 'उत्पाद {n}',
   'Product name': 'उत्पाद का नाम',
@@ -372,7 +382,8 @@ export const HINDI = {
   'Discounted price (₹)': 'छूट मूल्य (₹)',
   'Product discounted price in rupees': 'उत्पाद का छूट मूल्य (रुपये)',
   'Product image': 'उत्पाद फ़ोटो',
-  'At least 1 product is compulsory': 'कम से कम 1 उत्पाद अनिवार्य है',
+  'Only sell services? Leave this empty and add products later.':
+    'केवल सेवा बेचते हैं? इसे खाली छोड़ें और बाद में उत्पाद जोड़ें।',
 
   // create profile: social links
   'Social links (all optional)': 'सोशल लिंक (सभी वैकल्पिक)',
@@ -436,6 +447,25 @@ export const HINDI = {
   Fri: 'शुक्र',
   Sat: 'शनि',
   Sun: 'रवि',
+
+  // likes and the shareable page QR code. Reviews stay untranslated and unused until the form ships.
+  Like: 'पसंद',
+  Liked: 'पसंद किया',
+  'Thanks for your like': 'आपकी पसंद के लिए धन्यवाद',
+  'Like {name}': '{name} को पसंद करें',
+  '{count} likes': '{count} पसंद',
+  'QR code': 'क्यूआर कोड',
+  'QR code for {name}': '{name} का क्यूआर कोड',
+  'Show QR code': 'क्यूआर कोड दिखाएँ',
+  'A QR code of this page to download or share': 'इस पेज का क्यूआर कोड, डाउनलोड या शेयर करने के लिए',
+  'Download QR': 'क्यूआर डाउनलोड करें',
+  'Download QR code': 'क्यूआर कोड डाउनलोड करें',
+  'Share QR code': 'क्यूआर कोड शेयर करें',
+  'Scan to open {name} on Call2Now': 'Call2Now पर {name} खोलने के लिए स्कैन करें',
+  'Page link copied': 'पेज लिंक कॉपी हो गया',
+  'Download the QR image to share it': 'क्यूआर इमेज डाउनलोड करके उसे शेयर करें',
+  'The QR image could not be made in this browser. Share the page link instead.':
+    'यह ब्राउज़र क्यूआर इमेज नहीं बना सका। उसके स्थान पर पेज लिंक शेयर करें।',
 
   // prerendered first paint only
   'No business profiles are listed yet. Owners can register for free.':

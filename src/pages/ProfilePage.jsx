@@ -5,6 +5,8 @@ import Footer from '../components/Footer.jsx';
 import RotatingRow from '../components/RotatingRow.jsx';
 import SideAdRail from '../components/SideAds.jsx';
 import LoadingOverlay from '../components/LoadingOverlay.jsx';
+import LikeActions from '../components/LikeActions.jsx';
+import QrShare from '../components/QrShare.jsx';
 import profileService from '../services/profileService.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useLang } from '../context/LangContext.jsx';
@@ -80,7 +82,7 @@ export default function ProfilePage({ ownerMode = false }) {
   const tel = callLink(profile);
   const maps = mapsLink(profile);
   const products = profile.products || [];
-  const gallery = (profile.gallery || []).slice(0, 9);
+  const gallery = (profile.gallery || []).slice(0, 5);
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -173,6 +175,8 @@ export default function ProfilePage({ ownerMode = false }) {
                 <span className="ml-2">{formatAddress(profile)}</span>
               </p>
 
+              <LikeActions slug={profile.pageSlug} likes={profile.likes} shopName={profile.shopName} />
+
               <div className="mt-6 flex flex-wrap gap-3">
                 {tel && (
                   <a
@@ -257,7 +261,7 @@ export default function ProfilePage({ ownerMode = false }) {
                   }
                 />
                 {profile.gst && <InfoCell label={t('GST')} value={profile.gst} />}
-                <PageUrlCell url={absoluteUrl(profilePath(profile.pageSlug))} shopName={profile.shopName} />
+                <PageUrlCell url={absoluteUrl(profilePath(profile.pageSlug))} shopName={profile.shopName} onQr={() => setModal('qr')} />
               </div>
 
               {/* Below xl the photo stacks above the details, so the pills stay at the end. */}
@@ -301,6 +305,14 @@ export default function ProfilePage({ ownerMode = false }) {
               <img key={i} src={assetUrl(g, 480)} alt={`${profile.shopName} ${i + 1}`} loading="lazy" decoding="async" className="aspect-[3/4] w-full rounded-xl object-cover" />
             ))}
           </div>
+        </SeeAllModal>
+      )}
+
+      {modal === 'qr' && (
+        <SeeAllModal title={t('QR code for {name}', { name: profile.shopName })} onClose={() => setModal(null)}>
+          {/* Scanned from a phone, so it has to carry the address this page is really served at,
+              not the canonical URL the search engines are pointed at. */}
+          <QrShare url={window.location.origin + profilePath(profile.pageSlug)} slug={profile.pageSlug} shopName={profile.shopName} />
         </SeeAllModal>
       )}
 
@@ -373,7 +385,7 @@ function legacyCopy(text) {
   return ok;
 }
 
-function PageUrlCell({ url, shopName }) {
+function PageUrlCell({ url, shopName, onQr }) {
   const { t } = useLang();
   const [copied, setCopied] = useState(false);
   const canShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
@@ -410,7 +422,7 @@ function PageUrlCell({ url, shopName }) {
         <span className="min-w-0 flex-1 truncate text-sm font-semibold text-slate-700" title={url}>
           {url.replace(/^https?:\/\//, '')}
         </span>
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button type="button" onClick={copy} className={action} aria-label={t('Copy page URL')}>
             {copied ? <CheckIcon /> : <CopyIcon />}
             {copied ? t('Copied') : t('Copy')}
@@ -418,6 +430,10 @@ function PageUrlCell({ url, shopName }) {
           <button type="button" onClick={share} className={action} aria-label={t('Share page URL')} title={canShare ? t('Share this page') : t('Share this page on WhatsApp')}>
             <ShareIcon />
             {t('Share')}
+          </button>
+          <button type="button" onClick={onQr} className={action} aria-label={t('Show QR code')} title={t('A QR code of this page to download or share')}>
+            <QrIcon />
+            {t('QR code')}
           </button>
         </div>
       </div>
@@ -588,6 +604,17 @@ function ShareIcon() {
       <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
       <polyline points="16 6 12 2 8 6" />
       <line x1="12" x2="12" y1="2" y2="15" />
+    </svg>
+  );
+}
+
+function QrIcon() {
+  return (
+    <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="3" y="3" width="7" height="7" rx="1" />
+      <rect x="14" y="3" width="7" height="7" rx="1" />
+      <rect x="3" y="14" width="7" height="7" rx="1" />
+      <path d="M14 14h3v3h-3zM21 14v3M14 21h3M21 18v3" />
     </svg>
   );
 }

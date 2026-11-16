@@ -9,6 +9,7 @@ import AdPopup from '../components/AdPopup.jsx';
 import HelpWidget from '../components/HelpWidget.jsx';
 import LoadingOverlay, { CardSkeletonRow } from '../components/LoadingOverlay.jsx';
 import searchService from '../services/searchService.js';
+import loadWithRetry from '../utils/loadWithRetry.js';
 import { useSiteSettings } from '../context/SiteSettingsContext.jsx';
 import { useRegion } from '../context/RegionContext.jsx';
 import { useLang } from '../context/LangContext.jsx';
@@ -20,18 +21,28 @@ export default function Landing() {
   // null means "not answered yet", which is what keeps the empty-state card from showing while
   // a slow backend is still connecting.
   const [suggested, setSuggested] = useState(null);
+  // Only ever true when every attempt failed, so the "no profiles yet" card stays reserved for a
+  // backend that really did answer with an empty list.
+  const [failed, setFailed] = useState(false);
+  const [reload, setReload] = useState(0);
   const { featuredLive, homeFiltersLive, ready: settingsReady } = useSiteSettings();
   const { country } = useRegion();
   const { t } = useLang();
 
   useEffect(() => {
+    let live = true;
     // Going back to pending on a new pick reuses the same loader the first visit sees.
     setSuggested(null);
-    searchService
-      .suggested(country)
-      .then((d) => setSuggested(d.profiles || []))
-      .catch(() => setSuggested([]));
-  }, [country]);
+    setFailed(false);
+    loadWithRetry(() => searchService.suggested(country), () => !live).then((res) => {
+      if (!res) return;
+      setSuggested(res.profiles);
+      setFailed(res.failed);
+    });
+    return () => {
+      live = false;
+    };
+  }, [country, reload]);
 
   const loading = suggested === null || !settingsReady;
 
@@ -53,12 +64,21 @@ export default function Landing() {
         <section className="mx-auto w-full max-w-[1400px] px-4 pt-8">
           <div className="mb-4 flex items-center justify-between">
             <h2 className="section-title">{t('Profiles suggested by us')}</h2>
-            <Link to="/search" className="shrink-0 text-sm font-semibold text-primary hover:underline">
+            <Link to="/search?suggested=1" className="shrink-0 text-sm font-semibold text-primary hover:underline">
               {t('View all')}
             </Link>
           </div>
           {loading ? (
             <CardSkeletonRow />
+          ) : failed ? (
+            <div className="card p-10 text-center">
+              <p className="text-sm text-slate-500">
+                {t('We could not load the suggested profiles. Check your connection and try again.')}
+              </p>
+              <button type="button" onClick={() => setReload((n) => n + 1)} className="btn-primary mt-5">
+                {t('Try again')}
+              </button>
+            </div>
           ) : suggested.length ? (
             <SuggestedCarousel profiles={suggested} />
           ) : (
