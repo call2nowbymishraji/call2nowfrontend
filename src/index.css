@@ -98,51 +98,42 @@
   }
   .pc-cta {
     display: flex;
-    flex-wrap: wrap;
     align-items: stretch;
-    gap: clamp(4px, 1cqi, 14px);
+    gap: clamp(3px, 0.8cqi, 12px);
     margin-top: auto;
     padding-top: clamp(8px, 1.6cqi, 22px);
   }
+  /* Three identical tiles: the same width whatever the label says, so the row stays
+      balanced when a shop has no WhatsApp or no address. */
   .pc-btn {
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: clamp(3px, 0.9cqi, 10px);
-    min-height: clamp(34px, 8cqi, 62px);
-    padding: 0 clamp(4px, 2cqi, 20px);
-    border-radius: clamp(9px, 1.8cqi, 18px);
-    font-weight: 700;
-    flex: none;
-  }
-  .pc-btn-stack {
-    flex-direction: column;
-  }
-  .pc-btn-grow {
     flex: 1 1 0;
     min-width: 0;
-    padding: 0 clamp(4px, 1.3cqi, 16px);
-  }
-  .pc-btn-grow .pc-btn-icon {
-    width: clamp(10px, 1.8cqi, 18px);
-    height: clamp(10px, 1.8cqi, 18px);
-  }
-  .pc-btn-grow .pc-btn-label {
-    font-size: clamp(11px, 1.5cqi, 13px);
-    line-height: 1.12;
-    white-space: normal;
-    text-align: center;
-    letter-spacing: -0.2px;
+    /* Every tile carries the same 1px border so the outlined one is not a hair
+       wider than the two filled ones. */
+    border: 1px solid transparent;
+    min-height: clamp(34px, 8cqi, 62px);
+    padding: 0 clamp(2px, 0.6cqi, 12px);
+    border-radius: clamp(9px, 1.8cqi, 18px);
+    font-weight: 700;
   }
   .pc-btn-icon {
     width: clamp(11px, 2.2cqi, 20px);
     height: clamp(11px, 2.2cqi, 20px);
     flex: none;
   }
+  /* One line, always: "WhatsApp" is the widest word in the set, so the size tracks the
+     tile instead of the card, and the tile is a third of the row. The 8px floor is what
+     keeps it on one line on a 320px phone. */
   .pc-btn-label {
-    font-size: clamp(11px, 1.6cqi, 14px);
-    line-height: 1;
+    font-size: clamp(8px, 2.65cqi, 14px);
+    line-height: 1.15;
     white-space: nowrap;
+    text-align: center;
   }
   .pc-photo {
     width: clamp(84px, 34cqi, 485px);

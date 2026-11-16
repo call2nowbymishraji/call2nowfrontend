@@ -19,7 +19,7 @@ export default function TermsOfService() {
       <Navbar />
       <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-10">
         <h1 className="text-3xl font-extrabold text-slate-900">Terms of Service</h1>
-        <p className="mt-2 text-sm text-slate-500">Effective date: 17 October 2026</p>
+        <p className="mt-2 text-sm text-slate-500">Effective date: 16 November 2026</p>
         <p className="mt-4 text-sm leading-6 text-slate-600">
           These terms govern your use of Call2Now, a free online directory that helps local businesses get discovered
           by customers nearby. Creating an account or a business profile means you accept these terms.
@@ -32,7 +32,7 @@ export default function TermsOfService() {
 
         <Section title="Accounts and eligibility">
           <p>You must be 18 years or older and provide accurate information to create an account.</p>
-          <p>Signup and login are verified with a one time password sent to your email, or with your Google account. You are responsible for keeping access to your email secure.</p>
+          <p>You create your account with a mobile number and a password you choose, or with your Google account. You are responsible for keeping your password secure. If you forget it, Call2Now can set a new one for you when you ask.</p>
           <p>One profile per business. The profile must belong to a real business you are authorised to represent.</p>
         </Section>
 

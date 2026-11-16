@@ -19,14 +19,14 @@ export default function PrivacyPolicy() {
       <Navbar />
       <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-10">
         <h1 className="text-3xl font-extrabold text-slate-900">Privacy Policy</h1>
-        <p className="mt-2 text-sm text-slate-500">Effective date: 17 October 2026</p>
+        <p className="mt-2 text-sm text-slate-500">Effective date: 16 November 2026</p>
         <p className="mt-4 text-sm leading-6 text-slate-600">
           Call2Now operates a free public directory of local businesses. This policy explains what information we
           collect, why we collect it and the choices you have. By using Call2Now you agree to this policy.
         </p>
 
         <Section title="Information we collect">
-          <p>Account information: your name, email address and phone number when you sign up, plus a hashed password if you create one.</p>
+          <p>Account information: your name and mobile number when you sign up, an email address if you choose to add one, and a hashed password if you create one.</p>
           <p>Business profile information: shop name, category, address and city, contact numbers, WhatsApp number, email, photos, product lists, social media links and the year your business started, exactly as you submit them.</p>
           <p>Verification and support information: messages you send us on WhatsApp or email when you ask for profile verification or help.</p>
           <p>Usage information: basic technical logs such as pages visited and errors, used only to keep the service running.</p>
@@ -34,7 +34,7 @@ export default function PrivacyPolicy() {
 
         <Section title="How we use your information">
           <p>To publish and display your business profile and products in search results, on the home page and on your public profile page.</p>
-          <p>To send one time passwords and account related emails.</p>
+          <p>To manage your account, including setting a new password when the owner asks us to.</p>
           <p>To review verification requests, manage promotions and subscriptions, and respond to support messages.</p>
           <p>To remove unlawful or misleading content and protect the platform from abuse.</p>
         </Section>
@@ -49,7 +49,7 @@ export default function PrivacyPolicy() {
 
         <Section title="How we share information">
           <p>We do not sell your information and we do not show third party tracking advertisements.</p>
-          <p>We share data only with the service providers that run the platform: hosting for the website and API, the database that stores records, email delivery for one time passwords and image storage for uploaded photos. Each provider processes data only to deliver its service.</p>
+          <p>We share data only with the service providers that run the platform: hosting for the website and API, the database that stores records and image storage for uploaded photos. Each provider processes data only to deliver its service.</p>
           <p>We may disclose information when required by Indian law, a court order or a government authority.</p>
         </Section>
 
