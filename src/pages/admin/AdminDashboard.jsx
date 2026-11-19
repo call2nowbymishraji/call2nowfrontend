@@ -302,7 +302,8 @@ export default function AdminDashboard() {
             <p className="text-sm text-slate-500">
               Every login on the site, including owners who never finished a profile. Setting a password here replaces
               the old one and signs that account out on every device, so send the new password to the owner over
-              WhatsApp. Resetting your own admin account logs you straight out.
+              WhatsApp. Resetting your own admin account logs you straight out. Deleting an account is permanent and
+              takes its business listing and the likes on it with it, so use it for duplicate or abandoned signups.
             </p>
             <div className="card divide-y divide-slate-100">
               {users.length === 0 && <p className="p-8 text-center text-sm text-slate-400">No accounts yet.</p>}
@@ -360,6 +361,17 @@ export default function AdminDashboard() {
                           Reset password
                         </button>
                       )}
+                      <button
+                        className={`${ACT} !w-[80px] bg-gred/10 text-gred hover:bg-gred hover:text-white`}
+                        disabled={busy}
+                        title={`Delete ${u.name} and their listing permanently`}
+                        onClick={() => {
+                          if (window.confirm(`Delete "${u.name}" permanently? Their business listing and its likes go too, and this cannot be undone.`))
+                            run(() => adminService.deleteUser(u._id), 'Account deleted');
+                        }}
+                      >
+                        Delete
+                      </button>
                     </div>
                   </div>
                 );

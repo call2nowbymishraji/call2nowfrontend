@@ -121,7 +121,15 @@ export default function Footer() {
           </Link>
         </div>
         <div className="px-4 py-4 text-center text-xs text-slate-400">
-          {t('© {year} Call2Now. All rights reserved. · Created by Vaibhav', { year: new Date().getFullYear() })}
+          {t('© {year} Call2Now. All rights reserved.', { year: new Date().getFullYear() })} ·{' '}
+          <a
+            href="https://vaibhavbuilds.space/"
+            target="_blank"
+            rel="noreferrer"
+            className="font-semibold text-gblue hover:underline"
+          >
+            {t('Developed by Vaibhav')}
+          </a>
         </div>
       </div>
     </footer>

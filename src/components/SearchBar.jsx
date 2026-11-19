@@ -84,8 +84,8 @@ export default function SearchBar({ initial = {}, compact = false }) {
         <input
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder={t('Search anything... (business, product, name)')}
-          aria-label={t('Search businesses by name, product or category')}
+          placeholder={t('Search by shop, product, name or mobile number')}
+          aria-label={t('Search businesses by name, product, category or mobile number')}
           className="w-full bg-transparent text-base outline-none placeholder:text-slate-400"
         />
         <button

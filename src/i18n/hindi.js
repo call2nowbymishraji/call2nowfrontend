@@ -54,8 +54,8 @@ export const HINDI = {
   'Close ad': 'विज्ञापन बंद करें',
 
   // search
-  'Search businesses by name, product or category': 'नाम, उत्पाद या श्रेणी से व्यापार खोजें',
-  'Search anything... (business, product, name)': 'कुछ भी खोजें... (व्यापार, उत्पाद, नाम)',
+  'Search businesses by name, product, category or mobile number': 'नाम, उत्पाद, श्रेणी या मोबाइल नंबर से व्यापार खोजें',
+  'Search by shop, product, name or mobile number': 'दुकान, उत्पाद, नाम या मोबाइल नंबर से खोजें',
   'Search by voice': 'आवाज़ से खोजें',
   'Voice search is not supported in this browser.': 'इस ब्राउज़र में वॉइस खोज समर्थित नहीं है।',
   Search: 'खोजें',
@@ -153,8 +153,8 @@ export const HINDI = {
   'View on Google Maps': 'Google Maps पर देखें',
   'Privacy Policy': 'गोपनीयता नीति',
   'Terms of Service': 'सेवा की शर्तें',
-  '© {year} Call2Now. All rights reserved. · Created by Vaibhav':
-    '© {year} Call2Now. सर्वाधिकार सुरक्षित · वैभव द्वारा विकसित',
+  '© {year} Call2Now. All rights reserved.': '© {year} Call2Now. सर्वाधिकार सुरक्षित',
+  'Developed by Vaibhav': 'वैभव द्वारा विकसित',
   'Email us': 'ईमेल करें',
   'Chat with us on WhatsApp': 'व्हाट्सएप पर हमसे बात करें',
   Help: 'सहायता',
