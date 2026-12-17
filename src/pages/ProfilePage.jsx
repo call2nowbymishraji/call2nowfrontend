@@ -181,7 +181,7 @@ export default function ProfilePage({ ownerMode = false }) {
                 {tel && (
                   <a
                     href={tel}
-                    className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 sm:px-5 sm:py-3 text-sm font-bold text-white shadow-card transition hover:bg-primary/90"
+                    className="cbtn cbtn-blue"
                   >
                     <PhoneIcon />
                     {t('Call now')}
@@ -192,7 +192,7 @@ export default function ProfilePage({ ownerMode = false }) {
                     href={wa}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl border border-ggreen/30 bg-ggreen/5 px-4 py-2.5 sm:px-5 sm:py-3 text-sm font-bold text-ggreen transition hover:bg-ggreen/10"
+                    className="cbtn cbtn-green"
                   >
                     <WhatsAppIcon />
                     {t('WhatsApp')}
@@ -200,7 +200,7 @@ export default function ProfilePage({ ownerMode = false }) {
                 )}
                 <a
                   href={`mailto:${profile.email}`}
-                  className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 sm:px-5 sm:py-3 text-sm font-bold text-slate-700 shadow-sm transition hover:border-primary hover:text-primary"
+                  className="cbtn cbtn-orange"
                 >
                   <MailIcon />
                   {t('Email')}
@@ -210,7 +210,7 @@ export default function ProfilePage({ ownerMode = false }) {
                     href={maps}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 sm:px-5 sm:py-3 text-sm font-bold text-slate-700 shadow-sm transition hover:border-primary hover:text-primary"
+                    className="cbtn cbtn-violet"
                   >
                     <DirectionsIcon />
                     {t('Get directions')}
@@ -222,7 +222,7 @@ export default function ProfilePage({ ownerMode = false }) {
                     href={profile[s.key]}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 sm:px-5 sm:py-3 text-sm font-bold text-slate-700 shadow-sm transition hover:border-primary hover:text-primary"
+                    className="cbtn cbtn-ghost"
                   >
                     <s.Icon />
                     {t(s.label)}

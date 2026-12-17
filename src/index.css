@@ -49,6 +49,10 @@
     gap: clamp(12px, 4cqi, 57px);
     padding: clamp(14px, 4.6cqi, 66px);
     border-radius: clamp(16px, 3.1cqi, 44px);
+    /* A hairline edge plus a deeper shadow than the flat panels use: on the pale surface the card
+       read as a white rectangle with no boundary of its own. */
+    border: 1px solid #e4ebf5;
+    box-shadow: 0 1px 3px rgba(60, 64, 67, 0.1), 0 10px 26px rgba(60, 64, 67, 0.14);
   }
   .pc-name {
     font-size: clamp(17px, 4.1cqi, 30px);
@@ -148,6 +152,58 @@
     font-weight: 800;
     text-align: center;
     padding: 0 clamp(4px, 1cqi, 14px);
+  }
+
+  /* Contact actions. One hue per intent, everywhere: blue to call, green for WhatsApp, orange to
+     write, violet to travel. The gradient, the light inner border and the coloured shadow are what
+     make them read as buttons instead of plain text. */
+  .cbtn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-bold text-white transition sm:px-5 sm:py-3;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+  }
+  .cbtn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.07);
+  }
+  /* Applied after .pc-btn so the colour wins while the tile keeps its own 1px border width. */
+  .cbtn-blue {
+    background-image: linear-gradient(135deg, #57a1ff, #1a63e0);
+    border-color: rgba(255, 255, 255, 0.34);
+    box-shadow: 0 6px 16px rgba(26, 99, 224, 0.32);
+  }
+  .cbtn-green {
+    background-image: linear-gradient(135deg, #3ecf7a, #0e9d51);
+    border-color: rgba(255, 255, 255, 0.34);
+    box-shadow: 0 6px 16px rgba(14, 157, 81, 0.32);
+  }
+  .cbtn-orange {
+    background-image: linear-gradient(135deg, #ffb545, #f97a12);
+    border-color: rgba(255, 255, 255, 0.34);
+    box-shadow: 0 6px 16px rgba(249, 122, 18, 0.32);
+  }
+  .cbtn-violet {
+    background-image: linear-gradient(135deg, #a184ff, #6a3ee8);
+    border-color: rgba(255, 255, 255, 0.34);
+    box-shadow: 0 6px 16px rgba(106, 62, 232, 0.32);
+  }
+  .cbtn-red {
+    background-image: linear-gradient(135deg, #ff8577, #e8402a);
+    border-color: rgba(255, 255, 255, 0.34);
+    box-shadow: 0 6px 16px rgba(232, 64, 42, 0.3);
+  }
+  /* Same pill, kept quiet: the secondary links on a profile page must not compete with the four
+     coloured ones. */
+  .cbtn-ghost {
+    background-image: none;
+    background-color: #fff;
+    @apply text-slate-700;
+    border-color: #e2e8f0;
+    box-shadow: 0 4px 14px rgba(60, 64, 67, 0.12);
+  }
+  .cbtn-ghost:hover {
+    filter: none;
+    @apply text-primary;
+    border-color: #b9d3f8;
   }
 }
 

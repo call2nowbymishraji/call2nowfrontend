@@ -143,8 +143,8 @@ export const HINDI = {
   'Verify and complete the payment': 'सत्यापित करें और भुगतान पूरा करें',
   'Open the full size QR': 'पूरे आकार का क्यूआर खोलें',
   'Call2Now UPI payment QR code': 'Call2Now UPI भुगतान क्यूआर कोड',
-  'Scan this QR in any UPI app. Free for {freeDays} days, then ₹{dayPrice} per day (₹{yearPrice} a year).':
-    'इस क्यूआर को किसी भी UPI ऐप में स्कैन करें। {freeDays} दिन मुफ़्त, फिर ₹{dayPrice} प्रति दिन (₹{yearPrice} प्रति वर्ष)।',
+  'Scan this QR in any UPI app. Free for {freeDays} days, then about ₹{dayPrice} per day (₹{yearPrice} a year).':
+    'इस क्यूआर को किसी भी UPI ऐप में स्कैन करें। {freeDays} दिन मुफ़्त, फिर लगभग ₹{dayPrice} प्रति दिन (₹{yearPrice} प्रति वर्ष)।',
   'UPI ID': 'यूपीआई आईडी',
   'Send payment proof': 'भुगतान प्रमाण भेजें',
   'Our Offices': 'हमारे कार्यालय',
@@ -352,8 +352,8 @@ export const HINDI = {
   // create profile: listing plan and save
   'Listing plan': 'लिस्टिंग प्लान',
   'First {n} days free': 'पहले {n} दिन मुफ़्त',
-  'Your page goes live free for {free} days. After that it is only ₹{day} per day, paid as ₹{year} for 1 year. Scan this QR in any UPI app, complete the payment, then send the payment screenshot to us on WhatsApp and our team will extend your listing.':
-    'आपका पेज {free} दिन मुफ़्त चलता है। उसके बाद केवल ₹{day} प्रति दिन, यानी 1 वर्ष के लिए ₹{year}। इस क्यूआर को किसी भी UPI ऐप में स्कैन करें, भुगतान पूरा करें, फिर भुगतान का स्क्रीनशॉट हमें व्हाट्सएप पर भेजें — हमारी टीम आपकी लिस्टिंग बढ़ा देगी।',
+  'Your page goes live free for {free} days. After that it is about ₹{day} per day, paid as ₹{year} for 1 year. Scan this QR in any UPI app, complete the payment, then send the payment screenshot to us on WhatsApp and our team will extend your listing.':
+    'आपका पेज {free} दिन मुफ़्त चलता है। उसके बाद लगभग ₹{day} प्रति दिन, यानी 1 वर्ष के लिए ₹{year}। इस क्यूआर को किसी भी UPI ऐप में स्कैन करें, भुगतान पूरा करें, फिर भुगतान का स्क्रीनशॉट हमें व्हाट्सएप पर भेजें — हमारी टीम आपकी लिस्टिंग बढ़ा देगी।',
   'Paid? Send the proof on WhatsApp': 'भुगतान किया? प्रमाण व्हाट्सएप पर भेजें',
   'Your page URL:': 'आपके पेज का यूआरएल:',
   'Create profile': 'प्रोफ़ाइल बनाएँ',

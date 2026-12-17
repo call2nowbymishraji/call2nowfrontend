@@ -65,7 +65,7 @@ export default function Footer() {
               <img src={QR_SRC} alt={t('Call2Now UPI payment QR code')} className="h-28 w-28 rounded-lg bg-white p-1.5" />
             </a>
             <p className="text-xs leading-5 text-slate-400">
-              {t('Scan this QR in any UPI app. Free for {freeDays} days, then ₹{dayPrice} per day (₹{yearPrice} a year).', {
+              {t('Scan this QR in any UPI app. Free for {freeDays} days, then about ₹{dayPrice} per day (₹{yearPrice} a year).', {
                 freeDays: FREE_DAYS,
                 dayPrice: DAY_PRICE,
                 yearPrice: YEAR_PRICE,

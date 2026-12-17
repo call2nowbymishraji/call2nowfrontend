@@ -871,7 +871,7 @@ export default function CreateProfile() {
               </a>
               <div>
                 <p className="text-sm leading-6 text-slate-600">
-                  {t('Your page goes live free for {free} days. After that it is only ₹{day} per day, paid as ₹{year} for 1 year. Scan this QR in any UPI app, complete the payment, then send the payment screenshot to us on WhatsApp and our team will extend your listing.', { free: FREE_DAYS, day: DAY_PRICE, year: YEAR_PRICE })}
+                  {t('Your page goes live free for {free} days. After that it is about ₹{day} per day, paid as ₹{year} for 1 year. Scan this QR in any UPI app, complete the payment, then send the payment screenshot to us on WhatsApp and our team will extend your listing.', { free: FREE_DAYS, day: DAY_PRICE, year: YEAR_PRICE })}
                 </p>
                 <p className="mt-2 text-xs text-slate-500">
                   {t('UPI ID')} <span className="font-semibold text-slate-700">{UPI_ID}</span> · {PAYEE_NAME}

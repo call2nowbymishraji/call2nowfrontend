@@ -5,8 +5,7 @@ import { deviceId, hasLiked, rememberLike } from '../utils/device.js';
 import { useLang } from '../context/LangContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
 
-const BASE =
-  'inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold shadow-sm transition sm:px-5 sm:py-3';
+const BASE = 'cbtn';
 
 // The public reaction a shop competes on. Liking needs no account: the browser sends the device
 // id it made for itself and the server answers with the new total. Reviews stay hidden until the
@@ -42,7 +41,7 @@ export default function LikeActions({ slug, likes = 0, shopName = '' }) {
         disabled={busy || liked}
         aria-pressed={liked}
         aria-label={t('Like {name}', { name: shopName })}
-        className={`${BASE} ${liked ? 'border-gred bg-gred text-white' : 'border border-slate-200 bg-white text-slate-700 hover:border-gred hover:text-gred'} disabled:cursor-default`}
+        className={`${BASE} ${liked ? 'cbtn-red' : 'cbtn-ghost hover:!border-red-200 hover:!text-gred'} disabled:cursor-default`}
       >
         <HeartIcon filled={liked} />
         {liked ? t('Liked') : t('Like')}

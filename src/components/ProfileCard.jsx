@@ -65,7 +65,7 @@ export default function ProfileCard({ profile }) {
             {tel && (
               <a
                 href={tel}
-                className="pc-btn relative z-[2] bg-primary text-white transition hover:bg-primary/90"
+                className="pc-btn cbtn-blue relative z-[2] text-white transition"
                 aria-label={t('Call {name}', { name: profile.shopName })}
                 title={t('Call {name}', { name: profile.shopName })}
               >
@@ -78,7 +78,7 @@ export default function ProfileCard({ profile }) {
                 href={wa}
                 target="_blank"
                 rel="noreferrer"
-                className="pc-btn relative z-[2] bg-ggreen text-white transition hover:brightness-110"
+                className="pc-btn cbtn-green relative z-[2] text-white transition"
                 aria-label={t('Message {name} on WhatsApp', { name: profile.shopName })}
                 title={t('Message {name} on WhatsApp', { name: profile.shopName })}
               >
@@ -92,7 +92,7 @@ export default function ProfileCard({ profile }) {
                 target="_blank"
                 rel="noreferrer"
                 aria-label={t('Get directions to {name}', { name: profile.shopName })}
-                className={`pc-btn relative z-[2] transition hover:brightness-95 ${p.soft}`}
+                className="pc-btn cbtn-violet relative z-[2] text-white transition"
               >
                 <PinIcon className="pc-btn-icon" />
                 <span className="pc-btn-label">{t('Visit')}</span>
